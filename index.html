@@ -440,6 +440,8 @@ h4.barh{margin:10px 0 4px;font-size:16px}
 }
 @media screen{.slide{content-visibility:auto;contain-intrinsic-size:100vw 100vh}}
 @media(max-width:760px){#catalogo #ddetail{display:none!important}}
+@media(max-width:600px){.stack td:first-child{padding-inline-start:0;font-weight:700;font-size:15px}.stack td:first-child::before{content:none}
+ .stack tr{border-bottom:1.2px dashed var(--line)}.stack td::before{width:7em;margin-inline-start:-7.5em;font-size:13px;color:var(--ink2)}.stack td{padding-inline-start:7.5em}}
 
 .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .t{fill:var(--ink);font-family:Kalam,cursive}.t2{fill:var(--ink2);font-family:Kalam,cursive}.f{fill:var(--ink)}.num{font-family:Caveat,cursive;font-weight:700;fill:var(--red)}
@@ -2077,5 +2079,8 @@ const cv=$('#sorter');if(cv){const ctx=cv.getContext('2d');let beans=[],stats={o
  PAIRS.forEach(([host,item,target,always])=>{document.addEventListener('click',e=>{if(!MQ.matches)return;const it=e.target.closest(item);if(!it||!it.closest(host))return;const el=document.querySelector(target);if(!el)return;
   setTimeout(()=>{if(always||far(el,it))open(el,it)},30)})});
 })();
+
+/* tablas apiladas en móvil: etiqueta de columna en cada celda */
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(hs[i]&&!td.hasAttribute('data-l'))td.setAttribute('data-l',hs[i])}))});
 </script>
 </body></html>
